@@ -1,0 +1,32 @@
+[profile.default]
+src = "src"
+out = "out"
+libs = ["lib"]
+test = "test"
+script = "script"
+optimizer = true
+optimizer_runs = 200
+
+remappings = [
+    "@openzeppelin/contracts/=lib/openzeppelin-contracts/contracts/",
+    "forge-std/=lib/forge-std/src/",
+]
+
+# The deployment script copies the ABIs and the deployed addresses to the
+# frontend (../src/contracts). Forge scripts may access only the paths
+# listed here.
+fs_permissions = [
+    { access = "read", path = "./out" },
+    { access = "write", path = "../src/contracts" },
+]
+
+[lint]
+# The event date is compared with block.timestamp on purpose; a validator can
+# shift it by a few seconds only, which does not matter for an event.
+exclude_lints = ["block-timestamp"]
+
+[rpc_endpoints]
+localhost = "http://127.0.0.1:8545"
+sepolia = "${SEPOLIA_RPC_URL}"
+
+# See more config options https://getfoundry.sh/config/reference/default-config
